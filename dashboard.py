@@ -204,6 +204,9 @@ def _refresh(commands, max_coverage, limit):
     return results
 
 st.set_page_config(page_title='Coopmary | Intelligence de marché',page_icon='📊',layout='wide')
+
+# COOPMARY_HIDE_TOOLBAR
+st.markdown('<style>[data-testid=stToolbar], #MainMenu, [data-testid=stAppDeployButton] {display:none !important;}</style>', unsafe_allow_html=True)
 st.title('Coopmary Consulting | Intelligence de marché')
 st.caption('Observatoire des coopératives · Aide à la décision · Maroc et Oriental')
 with st.sidebar:
