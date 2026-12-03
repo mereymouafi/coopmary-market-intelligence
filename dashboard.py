@@ -205,9 +205,13 @@ def _refresh(commands, max_coverage, limit):
 
 st.set_page_config(page_title='Coopmary | Intelligence de marché',page_icon='📊',layout='wide')
 
+# COOPMARY_EXECUTIVE_DESIGN_V1
+st.markdown('<style>\n:root { --cm-accent: #34D399; --cm-line: #303A43; --cm-panel: #1B2229; }\n[data-testid="stAppViewContainer"] .block-container {\n    max-width: 1500px; padding-top: 2.2rem; padding-bottom: 3rem;\n}\n[data-testid="stSidebar"] { border-right: 1px solid var(--cm-line); }\n[data-testid="stSidebar"] [data-testid="stSidebarContent"] { padding-top: .35rem; }\nh1 { font-size: clamp(1.65rem, 3vw, 2.45rem) !important; letter-spacing: -.045em; font-weight: 650 !important; }\nh2, h3 { letter-spacing: -.025em; font-weight: 600 !important; }\n[data-testid="stMetric"] {\n    background: var(--cm-panel); border: 1px solid var(--cm-line);\n    border-radius: 12px; padding: 17px 18px; min-height: 116px;\n    box-sizing: border-box;\n}\n[data-testid="stMetricLabel"] { opacity: .86; }\n[data-testid="stMetricValue"] { font-variant-numeric: tabular-nums; font-size: clamp(1.3rem, 2.2vw, 2.05rem); font-weight: 650; letter-spacing: -.035em; }\n[data-testid="stVerticalBlockBorderWrapper"] { border-radius: 12px; }\n[data-testid="stTabs"] [role="tablist"] { gap: .65rem; border-bottom: 1px solid var(--cm-line); }\n[data-testid="stTabs"] [role="tab"] { font-size: .86rem; }\n[data-testid="stTabs"] [role="tab"][aria-selected="true"] { color: var(--cm-accent); }\n[data-testid="stDataFrame"] { border-radius: 10px; }\n.cm-brand { color: #6EE7B7; font-size: .76rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; margin-bottom: .65rem; }\n.cm-sidebrand { color: #F1F5F9; font-size: 1.1rem; font-weight: 650; letter-spacing: -.03em; margin-bottom: .35rem; }\n.cm-sidebrand span { color: #34D399; }\n.cm-preview { color: #A6B5B0; font-size: .73rem; margin-bottom: 1.2rem; }\n</style><div class="cm-brand">COOPMARY / OBSERVATOIRE</div>', unsafe_allow_html=True)
+st.sidebar.markdown('<div class="cm-sidebrand"><span>◆</span> Coopmary Consulting</div><div class="cm-preview">OBSERVATOIRE · MAROC &amp; ORIENTAL</div>', unsafe_allow_html=True)
+
 # COOPMARY_HIDE_TOOLBAR
 st.markdown('<style>[data-testid=stToolbar], #MainMenu, [data-testid=stAppDeployButton] {display:none !important;}</style>', unsafe_allow_html=True)
-st.title('Coopmary Consulting | Intelligence de marché')
+st.title('Intelligence de marché')
 st.caption('Observatoire des coopératives · Aide à la décision · Maroc et Oriental')
 with st.sidebar:
     st.header('Actualisation des données')
@@ -271,6 +275,27 @@ st.caption('Population potentielle ≠ clients confirmés. Les fiches ci-dessus 
 tabs=st.tabs(['Vue stratégique','Marché & secteurs','Prospection','Besoins & offres','Concurrence & tarifs','Présence digitale','Sources & qualité','Analyse de l’Oriental','Analyse par source','Qualité des données','Analyse validée','Simulation financière'])
 
 with tabs[0]:
+    st.subheader('Panorama du marché')
+    cm_left, cm_right = st.columns(2, gap='medium')
+    with cm_left:
+        with st.container(border=True):
+            st.markdown('**Répartition régionale · Top 5**')
+            st.caption('Effectifs ODCO du tableau national par région')
+            cm_regions = regions.dropna(subset=['cooperatives']).nlargest(5, 'cooperatives')
+            if not cm_regions.empty:
+                st.bar_chart(cm_regions.set_index('label')['cooperatives'], horizontal=True, color='#34D399')
+            else:
+                st.caption('Données non disponibles.')
+    with cm_right:
+        with st.container(border=True):
+            st.markdown('**Secteurs nationaux · Top 5**')
+            st.caption('Effectifs ODCO par secteur — Maroc, pas uniquement Oriental')
+            cm_sectors = sectors.dropna(subset=['cooperatives']).nlargest(5, 'cooperatives')
+            if not cm_sectors.empty:
+                st.bar_chart(cm_sectors.set_index('label')['cooperatives'], horizontal=True, color='#6EE7B7')
+            else:
+                st.caption('Données non disponibles.')
+    st.caption('Deux ventilations du même marché national : ne pas additionner les effectifs. Année de référence non enregistrée par le collecteur.')
     st.subheader('Où concentrer les efforts commerciaux ?')
     x,y,z=st.columns(3)
     x.metric('Poids de l’Oriental dans le marché national',f'{share:.2f} %' if share is not None else '—')

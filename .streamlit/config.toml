@@ -1,10 +1,13 @@
 [theme]
 base = "dark"
-primaryColor = "#FF4B4B"
-backgroundColor = "#0D1116"
-secondaryBackgroundColor = "#262931"
-textColor = "#FAFAFA"
+primaryColor = "#10B981"
+backgroundColor = "#101418"
+secondaryBackgroundColor = "#1B2229"
+textColor = "#F1F5F9"
 font = "sans serif"
+borderColor = "#303A43"
+showWidgetBorder = true
+chartCategoricalColors = ["#34D399", "#6EE7B7", "#94A3B8", "#60A5FA", "#D6B36C", "#A78BFA", "#2DD4BF", "#F0A6A6", "#64748B", "#CBD5E1"]
 
 [client]
 toolbarMode = "minimal"
