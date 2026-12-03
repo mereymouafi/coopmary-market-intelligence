@@ -23,7 +23,8 @@ CLOUD = DB_URL.startswith(('postgresql://', 'postgresql+'))
 
 @st.cache_resource
 def cloud_engine():
-    return create_engine(DB_URL, pool_pre_ping=True, pool_size=2, max_overflow=2)
+    return create_engine(DB_URL, pool_pre_ping=True, pool_size=2, max_overflow=2,
+                         connect_args={'connect_timeout': 15}, hide_parameters=True)
 
 @st.cache_resource
 def refresh_lock():
@@ -56,16 +57,60 @@ LABELS = {'name':'Nom','city':'Ville','region':'Région','sector':'Secteur','des
 LABELS.update({'institution':'Institution','province':'Province','product':'Produit','document_type':'Format','publication_date':'Date de publication','reference_period':'Période de référence','indicator':'Indicateur','value':'Valeur','unit':'Unité','topic':'Thème','page':'Page PDF','parent_url':'Page catalogue'})
 NUMERIC = {'value','cooperatives','members','women_cooperatives','women_members','publication_year','amount'}
 
+def cloud_error_code(exc):
+    # Only allowlisted diagnostics; never display URL, SQL, exception text or secrets.
+    original = getattr(exc, 'orig', exc)
+    state = getattr(original, 'sqlstate', None)
+    message = str(original).lower()
+    if state == '28P01' or 'password authentication failed' in message:
+        return 'AUTH_PASSWORD'
+    if state == '42501' or 'permission denied' in message:
+        return 'PERMISSION'
+    if state == '42P01' or ('relation' in message and 'does not exist' in message):
+        return 'TABLE_MISSING'
+    if 'tenant or user not found' in message:
+        return 'POOLER_USER'
+    if 'timeout' in message or 'timed out' in message:
+        return 'TIMEOUT'
+    if 'could not translate host' in message or 'name resolution' in message:
+        return 'DNS'
+    if 'ssl' in message or 'certificate' in message:
+        return 'TLS'
+    if 'connection refused' in message or 'network is unreachable' in message:
+        return 'NETWORK'
+    if isinstance(exc, (TypeError, ValueError)):
+        return 'TYPE_OR_VALUE'
+    if isinstance(exc, ImportError):
+        return 'DRIVER_IMPORT'
+    if state and isinstance(state, str) and len(state) == 5 and state.isascii() and state.isalnum():
+        return 'SQLSTATE_' + state
+    return 'OTHER'
+
+
+def cloud_frame(rows, cols):
+    # Normalize scalar text values before pandas infers column types.
+    return pd.DataFrame.from_records([
+        {c: row[c] if c in NUMERIC else ('' if row[c] is None else str(row[c]))
+         for c in cols} for row in rows
+    ], columns=cols)
+
+
 def read_table(name):
     cols = SCHEMA[name].split()
     if CLOUD:
+        stage = 'connexion'
         try:
             with cloud_engine().connect() as conn:
-                df = pd.DataFrame(conn.execute(text(f'SELECT * FROM {name} ORDER BY id')).mappings().all(), columns=cols)
-            for c in set(cols) - NUMERIC:
-                df[c] = df[c].fillna('').astype(str)
-        except Exception:
-            st.error('Base partagée indisponible ou non initialisée. Vérifiez la connexion et la migration. Aucune donnée de remplacement affichée.')
+                stage = 'requete'
+                rows = conn.execute(text(f'SELECT * FROM public.{name} ORDER BY id')).mappings().all()
+            stage = 'formatage'
+            df = cloud_frame(rows, cols)
+        except Exception as exc:
+            code = cloud_error_code(exc)
+            diagnostic = f'COOPMARY_DB | table={name} | etape={stage} | code={code}'
+            print(diagnostic, flush=True)
+            st.error('Base partagée indisponible. Aucune donnée de remplacement affichée.')
+            st.code(diagnostic, language=None)
             st.stop()
     else:
         path = DATA / (name + '.csv')
@@ -170,11 +215,14 @@ with st.sidebar:
     st.caption('Collecte sans Gemini. Le mode étendu parcourt davantage de pages et documents ; les limites et autorisations des sites restent respectées.')
     limit=st.slider('Nombre de coopératives dont la présence digitale sera recherchée',1,20,5,disabled='discover' not in selected)
     if 'discover' in selected: st.caption('Utilise votre quota Tavily ; résultats non vérifiés.')
-    if st.button('Actualiser les sources sélectionnées',type='primary',disabled=not selected,use_container_width=True):
+    refresh_allowed = not CLOUD or os.getenv('COOPMARY_ENABLE_REFRESH', '').lower() == 'true'
+    if not refresh_allowed:
+        st.info('Actualisation désactivée en mode partagé. Collecte et publication depuis le poste administrateur.')
+    if st.button('Actualiser les sources sélectionnées',type='primary',disabled=not selected or not refresh_allowed,use_container_width=True) and refresh_allowed:
         ordered=[c for c in ['cooperatives','topcoop','terroir','coopmarketplace','agence_oriental','chambre_artisanat','statistics','odco_news','hcp','finances','mtaess','onssa','opendata','procurement','needs','competitors','discover','digital'] if c in selected]
         st.session_state['refresh_results']=refresh(ordered,max_coverage,limit)
         st.rerun()
-    if st.button('Recharger les données locales',use_container_width=True): st.rerun()
+    if st.button('Recharger les données',use_container_width=True): st.rerun()
     for label,result in st.session_state.get('refresh_results',[]):
         st.caption(f'{label} : {result}')
     st.caption('Les anciens enregistrements sont conservés par le collecteur. Une actualisation ne garantit ni exhaustivité ni disparition des fiches obsolètes.')
