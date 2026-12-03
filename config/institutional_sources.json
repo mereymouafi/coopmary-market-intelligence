@@ -1,0 +1,226 @@
+{
+  "directories": [
+    {
+      "key": "topcoop",
+      "url": "https://topcoopservice.com/index.php/single-location/oriental/",
+      "enabled": true,
+      "max_pages": 20
+    },
+    {
+      "key": "terroir",
+      "url": "https://sites.google.com/view/terroiroriental/coop%C3%A9ratives",
+      "enabled": true
+    },
+    {
+      "key": "coopmarketplace",
+      "url": "https://coopmarketplace.ma/cooperatives",
+      "enabled": true,
+      "verified_profiles": [
+        "https://coopmarketplace.ma/cooperative/bio-or/57",
+        "https://www.coopmarketplace.ma/cooperative/fashion-andalous/894",
+        "https://coopmarketplace.ma/cooperative/souad-lilhalawiat-charkia/451",
+        "https://coopmarketplace.ma/cooperative/oujda-textil/444",
+        "https://coopmarketplace.ma/cooperative/al-anamil-dahabiya/443",
+        "https://coopmarketplace.ma/cooperative/thizi/430",
+        "https://coopmarketplace.ma/cooperative/afrah-al-hima/891",
+        "https://coopmarketplace.ma/cooperative/hasbia-fashion/58",
+        "https://coopmarketplace.ma/cooperative/ouled-elmeriam-litanmia/63"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "key": "hcp",
+      "url": "https://www.hcp.ma/region-oriental/Accueil_r7.html",
+      "scope": "Oriental",
+      "depth": 1,
+      "topics": "emploi|marché du travail|cartographie|recensement|pauvreté|indice des prix|comptes régionaux|annuaire statistique"
+    },
+    {
+      "key": "hcp",
+      "url": "https://www.hcp.ma/region-oriental/Annuaires-Statistiques_r2.html",
+      "scope": "Oriental",
+      "depth": 1,
+      "topics": "annuaire|coopérative|emploi|statistique"
+    },
+    {
+      "key": "finances",
+      "url": "https://www.finances.gov.ma/fr/vous-orientez/Pages/plf2027.aspx",
+      "scope": "Maroc",
+      "depth": 0,
+      "topics": "répartition régionale|économique et financier|foncier public|investissement|budget citoyen"
+    },
+    {
+      "key": "finances",
+      "url": "https://www.finances.gov.ma/fr/Pages/Publications.aspx",
+      "scope": "Maroc",
+      "depth": 0,
+      "topics": "répartition régionale|économique et financier|investissement|conjoncture"
+    },
+    {
+      "key": "mtaess",
+      "url": "https://mtaess.gov.ma/fr/category/economie-sociale/",
+      "scope": "Maroc",
+      "depth": 1,
+      "topics": "moazara|coopérative|appel à projets|raidates|autonomisation|manifestation d’intérêt"
+    },
+    {
+      "key": "mtaess",
+      "url": "https://mtaess.gov.ma/fr/economie-sociale-et-solidaire/mesures-dappui-et-partenariats/programme-moazara/",
+      "scope": "Maroc",
+      "depth": 1,
+      "topics": "moazara|coopérative|appel à projets"
+    },
+    {
+      "key": "odco",
+      "url": "https://www.odco.gov.ma/lancement-de-sijil-coop-une-nouvelle-etape-dans-la-modernisation-du-secteur-cooperatif/",
+      "scope": "Maroc",
+      "depth": 0,
+      "topics": "sijil coop"
+    },
+    {
+      "key": "odco",
+      "url": "https://banqueprojetsodco.ma/la-region-de-loriental/",
+      "scope": "Oriental",
+      "depth": 0,
+      "topics": "oriental|coopérative|projet"
+    },
+    {
+      "key": "onssa",
+      "url": "https://www.onssa.gov.ma/controle-des-produits-alimentaires/produits-vegetaux-et-d-origine-vegetale/surveillance-des-etablissements/listes-des-etablissements-agreesautorises-des-produits-animaux-et-dorigine-animale-des-sous-produits-animaux-et-des-aliments-pour-animaux/",
+      "scope": "Maroc",
+      "depth": 1,
+      "topics": "liste des établissements|liste des entreprises|agréés|autorisés"
+    },
+    {
+      "key": "opendata",
+      "url": "https://www.data.gov.ma/",
+      "scope": "Maroc",
+      "depth": 1,
+      "topics": "coopérative|oriental|économie sociale|artisanat"
+    },
+    {
+      "key": "procurement",
+      "url": "https://www.marchespublics.gov.ma/pmmp/",
+      "scope": "Maroc",
+      "depth": 0,
+      "topics": "consultations en cours|avis d'achat en cours|recherche avancée|textes réglementaires"
+    },
+    {
+      "key": "hcp",
+      "url": "https://www.hcp.ma/region-oriental/Publications_a119.html",
+      "scope": "Oriental",
+      "depth": 2,
+      "topics": "coopérative|annuaire|cartographie|population|recensement|emploi|monographie|pauvreté|indicateurs|établissements économiques"
+    },
+    {
+      "key": "hcp",
+      "url": "https://www.hcp.ma/downloads/Annuaires-statistiques-du-Maroc-Format-Excel_t22392.html",
+      "scope": "Maroc",
+      "depth": 1,
+      "topics": "annuaire statistique|excel|coopérative"
+    },
+    {
+      "key": "odco",
+      "url": "https://www.odco.gov.ma/conseil-dadministration-de-lodco-dune-logique-dappui-a-une-logique-de-creation-de-valeur/",
+      "scope": "Maroc",
+      "depth": 0,
+      "topics": "coopérative|oriental"
+    },
+    {
+      "key": "mtaess",
+      "url": "https://mtaess.gov.ma/fr/page_category/economie-sociale/",
+      "scope": "Maroc",
+      "depth": 1,
+      "topics": "moazara|coopérative|appel à projets|économie sociale|artisanat"
+    },
+    {
+      "key": "onssa",
+      "url": "https://www.onssa.gov.ma/wp-content/uploads/2025/06/LISTE_DES_ETABLSSEMENTS_ET_ENTREPRISES_AUTORISES-11.pdf",
+      "scope": "Maroc",
+      "depth": 0,
+      "topics": "coopérative|oriental",
+      "enabled": true
+    },
+    {
+      "key": "agence_oriental",
+      "url": "https://www.oriental.ma/",
+      "scope": "Oriental",
+      "topics": "coopérative|économie sociale|appel à manifestation|appel à projets|financement|terroir",
+      "depth": 1,
+      "enabled": true
+    },
+    {
+      "key": "agence_oriental",
+      "url": "https://www.oriental.ma/wp-content/uploads/2025/07/Avis-AMI2025-Francais.pdf",
+      "scope": "Oriental",
+      "topics": "coopérative|appel à projets|financement",
+      "depth": 0,
+      "enabled": true
+    },
+    {
+      "key": "agence_oriental",
+      "url": "https://www.oriental.ma/wp-content/uploads/2021/01/File_1_607.pdf",
+      "scope": "Oriental",
+      "topics": "coopérative|économie sociale|artisanat",
+      "depth": 0,
+      "enabled": true
+    },
+    {
+      "key": "chambre_artisanat",
+      "url": "https://mtaess.gov.ma/fr/chambres-dartisanat/",
+      "scope": "Maroc",
+      "topics": "oriental|artisanat|coopérative",
+      "depth": 0,
+      "enabled": true
+    },
+    {
+      "key": "chambre_artisanat",
+      "url": "https://mda.gov.ma/fr/qui-sommes-nous/partenaires/",
+      "scope": "Maroc",
+      "topics": "oriental|chambre|artisanat",
+      "depth": 0,
+      "enabled": true
+    },
+    {
+      "key": "hcp",
+      "url": "https://www.hcp.ma/region-oriental/docs/AHMesfichiers/ASR2024%20Version%20Finale.pdf",
+      "scope": "Oriental",
+      "topics": "annuaire|coopérative|artisanat|emploi",
+      "depth": 0,
+      "enabled": true
+    },
+    {
+      "key": "opendata",
+      "url": "https://data.gov.ma/data/fr/dataset/?q=oriental",
+      "scope": "Maroc",
+      "topics": "oriental|coopérative|artisanat|économie sociale",
+      "depth": 1,
+      "enabled": true
+    },
+    {
+      "key": "opendata",
+      "url": "https://data.gov.ma/data/fr/dataset/?q=coop%C3%A9ratives",
+      "scope": "Maroc",
+      "topics": "oriental|coopérative|artisanat|économie sociale",
+      "depth": 1,
+      "enabled": true
+    },
+    {
+      "key": "opendata",
+      "url": "https://data.gov.ma/data/fr/dataset/?q=artisanat",
+      "scope": "Maroc",
+      "topics": "oriental|coopérative|artisanat|économie sociale",
+      "depth": 1,
+      "enabled": true
+    },
+    {
+      "key": "opendata",
+      "url": "https://data.gov.ma/data/fr/dataset/unites-achevees-au-niveau-de-la-region-de-l-oriental",
+      "scope": "Oriental",
+      "topics": "ressource|csv|xlsx|excel|télécharger",
+      "depth": 0,
+      "enabled": true
+    }
+  ]
+}

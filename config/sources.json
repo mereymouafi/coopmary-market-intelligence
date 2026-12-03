@@ -1,0 +1,106 @@
+{
+  "directory": {
+    "url": "https://coopmaroc.com/fr/cooperatives?region=orient",
+    "region": "L'Oriental",
+    "expected_snapshot": 113,
+    "page_limit": 12
+  },
+  "statistics": [
+    "https://www.odco.gov.ma/statistiques-odco/"
+  ],
+  "needs": [
+    {
+      "name": "ODCO – délégation Oujda",
+      "url": "https://www.odco.gov.ma/delegation-doujda/",
+      "scope": "Oriental",
+      "year": null
+    },
+    {
+      "name": "ODCO – bilan 2025",
+      "url": "https://www.odco.gov.ma/lodco-devoile-son-bilan-2025-au-conseil-dadministration/",
+      "scope": "Maroc",
+      "year": 2025
+    },
+    {
+      "name": "Étude IJIAS – outils de gestion",
+      "url": "https://ijias.issr-journals.org/abstract.php?article=IJIAS-15-081-07",
+      "scope": "Maroc",
+      "year": 2015,
+      "ai_allowed": true
+    },
+    {
+      "name": "ODCO – création de valeur",
+      "url": "https://www.odco.gov.ma/conseil-dadministration-de-lodco-dune-logique-dappui-a-une-logique-de-creation-de-valeur/",
+      "scope": "Maroc",
+      "year": 2026
+    },
+    {
+      "name": "ODCO – lancement Sijil Coop",
+      "url": "https://www.odco.gov.ma/lancement-de-sijil-coop-une-nouvelle-etape-dans-la-modernisation-du-secteur-cooperatif/",
+      "scope": "Maroc",
+      "year": 2026
+    }
+  ],
+  "competitors": [
+    {
+      "name": "Centre TAWSNA",
+      "url": "https://centretawsna.com/",
+      "kind": "direct",
+      "scope": "Maroc"
+    },
+    {
+      "name": "Cooprise",
+      "url": "https://cooprise.ma/pages/faq.php",
+      "kind": "direct",
+      "scope": "Maroc"
+    },
+    {
+      "name": "Moutaawin",
+      "url": "https://moutaawin.ma/formations",
+      "kind": "direct",
+      "scope": "Maroc"
+    },
+    {
+      "name": "Blue Strategy",
+      "url": "https://www.bluestrategy.ma/PROJETS_DESS",
+      "kind": "direct",
+      "scope": "Maroc"
+    },
+    {
+      "name": "MADI WEB",
+      "url": "https://madiweb.ma/regions/oriental/",
+      "kind": "indirect",
+      "scope": "Oriental"
+    },
+    {
+      "name": "StudioWeb",
+      "url": "https://studioweb.ma/tarifs",
+      "kind": "indirect",
+      "scope": "Maroc"
+    },
+    {
+      "name": "iWorks",
+      "url": "https://iworks.ma/tarifs",
+      "kind": "indirect",
+      "scope": "Maroc"
+    },
+    {
+      "name": "Marketing Succès",
+      "url": "https://www.msmaroc.com/tarifs",
+      "kind": "indirect",
+      "scope": "Maroc"
+    },
+    {
+      "name": "ODCO",
+      "url": "https://www.odco.gov.ma/lodco-devoile-son-bilan-2025-au-conseil-dadministration/",
+      "kind": "institutionnel",
+      "scope": "Maroc"
+    },
+    {
+      "name": "Banque de projets ODCO – marketing digital",
+      "url": "https://banqueprojetsodco.ma/project/cooperative-de-marketing-digital-2/",
+      "kind": "projet_non_confirme",
+      "scope": "Oriental"
+    }
+  ]
+}

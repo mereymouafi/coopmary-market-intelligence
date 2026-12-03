@@ -1,0 +1,48 @@
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+*.pyc
+data/*.db
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+data/runs/
+data/demo_exports/
+
+.streamlit/secrets.toml
+backups/
+*.sqlite
+*.sqlite3
+
+# Credentials
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Collected data and databases
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs and backups
+*.log
+*.zip
+
+# IDE
+.vscode/
+.idea/
+
