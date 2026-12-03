@@ -216,8 +216,8 @@ if not new_totals.empty:
         st.caption('Le ratio Oriental/Maroc utilise uniquement le tableau ODCO cohérent, pas ces effectifs datés séparément.')
 a,b,c,d=st.columns(4)
 a.metric('Coopératives au Maroc',fmt(total)); b.metric('Coopératives en Oriental',fmt(local)); c.metric('Fiches de prospection',fmt(len(coops))); d.metric('Sites web audités',fmt(len(verified)))
-st.caption('Population potentielle ≠ clients confirmés. Les données affichées proviennent de la base partagée ou des exports locaux, sans données de démonstration.')
-tabs=st.tabs(['Vue stratégique','Marché & secteurs','Prospection','Besoins & offres','Concurrence & tarifs','Présence digitale','Sources & qualité','Analyse de l’Oriental','Analyse par source','Qualité des données'])
+st.caption('Population potentielle ≠ clients confirmés. Les fiches ci-dessus sont des observations du tableau de bord historique, pas des groupes dédupliqués. Consultez Analyse validée pour les groupes provisoires. Les données affichées proviennent de la base partagée ou des exports locaux, sans données de démonstration.')
+tabs=st.tabs(['Vue stratégique','Marché & secteurs','Prospection','Besoins & offres','Concurrence & tarifs','Présence digitale','Sources & qualité','Analyse de l’Oriental','Analyse par source','Qualité des données','Analyse validée','Simulation financière'])
 
 with tabs[0]:
     st.subheader('Où concentrer les efforts commerciaux ?')
@@ -667,3 +667,10 @@ with st.sidebar:
     st.divider()
     st.download_button('Partager la synthèse HTML',report.encode('utf-8'),'Coopmary_Synthese.html','text/html',use_container_width=True)
     st.caption('Fichier à envoyer par e-mail : instantané, non actualisable sans le tableau de bord.')
+
+# Résultats analytiques locaux, séparés des observations historiques.
+from coopmary.decision_dashboard import render_analysis, render_finance
+with tabs[10]:
+    render_analysis(ROOT, CLOUD, cloud_engine() if CLOUD else None)
+with tabs[11]:
+    render_finance(ROOT, CLOUD, cloud_engine() if CLOUD else None)

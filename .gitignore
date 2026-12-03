@@ -46,3 +46,8 @@ data/
 .vscode/
 .idea/
 
+
+# Private Coopmary data
+/data/
+/config/financial_assumptions.json
+/profiling_reference_summary.json
