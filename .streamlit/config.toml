@@ -5,3 +5,6 @@ backgroundColor = "#0D1116"
 secondaryBackgroundColor = "#262931"
 textColor = "#FAFAFA"
 font = "sans serif"
+
+[client]
+toolbarMode = "minimal"
